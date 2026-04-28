@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>流光相册</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <main class="container">
+      <header class="hero">
+        <h1>流光相册</h1>
+        <p>上传你自己的图片，自动保存到云端，优雅展示每一刻。</p>
+      </header>
+
+      <section class="upload-panel">
+        <label for="fileInput" class="upload-button">选择图片上传</label>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        <p class="tips">支持 JPG / PNG / WEBP / GIF / AVIF，单张建议 6MB 以内</p>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section>
+        <div class="section-title-row">
+          <h2>云端图片墙</h2>
+          <button id="refreshBtn" class="mini-btn">刷新</button>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <img class="card-image" alt="用户上传图片" loading="lazy" />
+        <div class="card-meta">
+          <span class="card-name"></span>
+          <time class="card-time"></time>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
